@@ -1,28 +1,41 @@
 {
   "compilerOptions": {
-    "target": "ESNext",
-    "module": "ESNext",
+    "types": ["vitest/globals", "bun"],
+    /* === Module System === */
+    "module": "esnext",
     "moduleResolution": "bundler",
-    "lib": ["ESNext"],
-    "types": ["bun"],
-
+    "target": "esnext",
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    /* === Output === */
+    "outDir": "./dist",
+    "declaration": true,
+    "removeComments": true,
+    "sourceMap": true,
+    /* === Decorators === */
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    /* === Strictness === */
     "strict": true,
     "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": false,
-    "verbatimModuleSyntax": true,
-    "isolatedModules": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
-
-    "noUnusedLocals": true,
     "noImplicitOverride": true,
+    "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
-
-    "jsx": "react-jsx",
-    "resolveJsonModule": true,
-    "allowImportingTsExtensions": false,
-    "noEmit": true
-  },
-  "exclude": ["node_modules", "dist", "build"]
+    // "noPropertyAccessFromIndexSignature": true,
+    "stripInternal": true,
+    /* === Performance === */
+    "incremental": true,
+    "skipLibCheck": true,
+    /* === Paths === */
+    "paths": {
+      "@/server/*": ["./apps/server/src/*"],
+      "@/platform/*": ["./apps/platform/src/*"],
+      "@nuvix/utils": ["./libs/utils/src"],
+      "@nuvix/utils/*": ["./libs/utils/src/*"],
+      "@nuvix/utils/types": ["./libs/utils/types"],
+      "@nuvix/core/*": ["./libs/core/src/*"],
+      "@nuvix/core": ["./libs/core/src"]
+    }
+  }
 }
